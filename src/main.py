@@ -1,5 +1,5 @@
 from src.loader import load_text
-from src.chunker import chunk_text
+from src.chunker import chunk_sentences
 from src.summarizer import TextSummarizer
 from src.script_writer import create_explainer_script
 
@@ -11,9 +11,13 @@ def main():
     text = load_text(file_path)
     print(f"Loaded {len(text.split())} words.")
 
-    print("\n[2] Chunking text...")
-    chunks = chunk_text(text, chunk_size=120, overlap=20)
+    print("\n[2] Chunking text by sentences...")
+    chunks = chunk_sentences(text, max_words=120, overlap_sentences=1)
     print(f"Created {len(chunks)} chunk(s).")
+
+    for i, chunk in enumerate(chunks, start=1):
+        print(f"\n--- Chunk {i} ---")
+        print(chunk[:300], "..." if len(chunk) > 300 else "")
 
     print("\n[3] Summarizing chunks...")
     summarizer = TextSummarizer()
